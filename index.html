@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>女神经验团 400 速解工具 · 阿尔泰 Artale</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%2338bdf8'%3E400%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1b2742;
+      --bg-hover: #243354;
+      --border: #263554;
+      --border-strong: #3b4f7a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .cd-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .cd-disc {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #111 0 18%, var(--disc-color) 19% 46%, #1e1e1e 47% 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Grid: 1 col on mobile/narrow, 2 cols on desktop */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 780px) {
+      .app {
+        padding: 20px 20px 32px;
+        gap: 16px;
+      }
+      .main-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .status-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    .status-tag.ready {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .status-tag.early {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .status-tag.error {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Answer & Platform Diagram Card */
+    .answer-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .answer-hero.solved {
+      border-color: var(--green);
+      background: linear-gradient(135deg, var(--green-soft), var(--bg-elevated) 70%);
+    }
+
+    .answer-hero.early {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, var(--amber-soft), var(--bg-elevated) 70%);
+    }
+
+    .answer-hero.invalid {
+      border-color: var(--red);
+      background: linear-gradient(135deg, var(--red-soft), var(--bg-elevated) 70%);
+    }
+
+    .answer-code-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .answer-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .answer-code {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dim);
+    }
+
+    .answer-hero.solved .answer-code {
+      color: var(--green);
+    }
+
+    .answer-hero.early .answer-code {
+      color: var(--amber);
+    }
+
+    .answer-hero.invalid .answer-code {
+      color: var(--red);
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .copy-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Spatial Platform Map */
+    .stage-map {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .plat {
+      border-radius: 11px;
+      padding: 10px 8px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+    }
+
+    .plat.plat-c { grid-column: 2; grid-row: 1; }
+    .plat.plat-b { grid-column: 1; grid-row: 2; }
+    .plat.plat-center {
+      grid-column: 2;
+      grid-row: 2;
+      background: transparent;
+      border: none;
+      min-height: 60px;
+    }
+    .plat.plat-d { grid-column: 3; grid-row: 2; }
+    .plat.plat-a {
+      grid-column: 1 / 4;
+      grid-row: 3;
+      min-height: 40px;
+      padding: 7px 10px;
+      flex-direction: row;
+      justify-content: space-between;
+      background: transparent;
+      border-style: dashed;
+    }
+
+    .plat.active-step {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .plat.has-players {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .plat.early-players {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .plat-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .plat-count {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+
+    .plat.has-players .plat-count { color: var(--green); }
+    .plat.early-players .plat-count { color: var(--amber); }
+
+    .plat-dots {
+      display: flex;
+      gap: 4px;
+      min-height: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .plat.early-players .player-dot {
+      background: var(--amber);
+    }
+
+    .portal-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 4px solid var(--border-strong);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.4));
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .plat-a-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Input Slots */
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slot {
+      border-radius: 12px;
+      padding: 10px 6px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .slot.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .slot.filled {
+      border-color: var(--border-strong);
+    }
+
+    .slot-step {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .slot.active .slot-step {
+      color: var(--accent);
+    }
+
+    .slot-val {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      min-height: 31px;
+    }
+
+    .slot-sub {
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    /* Keypad */
+    .keypad-main {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .num-btn {
+      position: relative;
+      height: 70px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s, background 0.15s, border-color 0.15s, opacity 0.15s;
+      user-select: none;
+    }
+
+    .num-btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    .num-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .num-btn.valid-next {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+
+    .num-btn.impossible {
+      opacity: 0.35;
+    }
+
+    .num-btn .key-hint {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .num-btn .valid-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      bottom: 8px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .num-btn.valid-next .valid-dot {
+      opacity: 1;
+    }
+
+    .keypad-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .act-btn {
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .act-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .act-btn.reset:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .kbd-tip {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Candidate preview chips */
+    .candidates-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cand-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    /* CD Drawer / Section */
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    .cd-item {
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cd-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .cd-item.today {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .cd-item .cd-disc {
+      width: 34px;
+      height: 34px;
+    }
+
+    .cd-day {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cd-item.today .cd-day {
+      color: var(--accent);
+    }
+
+    .cd-name {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .cd-color-tag {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Collapsible Panels */
+    .extras {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    details.panel summary {
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.panel summary::after {
+      content: "▸";
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+
+    details.panel[open] summary::after {
+      transform: rotate(90deg);
+    }
+
+    .panel-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .ref-img {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tips-list strong {
+      color: var(--text);
+    }
+
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .table-row-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .table-row-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .table-row-btn .t-in {
+      color: var(--text-muted);
+    }
+
+    .table-row-btn .t-out {
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Compact narrow sidebar / small mobile tweak */
+    @media (max-width: 420px) {
+      .answer-code {
+        font-size: 34px;
+        letter-spacing: 4px;
+      }
+      .num-btn {
+        height: 64px;
+        font-size: 28px;
+      }
+      .kbd-tip {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge">400</div>
+        <div class="brand-text">
+          <h1>女神经验团 400 速解</h1>
+          <p>冒险岛阿尔泰 Artale · 站台密码 & 每日唱片</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="cd-pill" id="todayCdBtn" title="点击展开/收起每日唱片对照表">
+          <span class="cd-disc" id="todayCdDisc"></span>
+          <span id="todayCdLabel">今日唱片</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="切换深色/浅色主题" aria-label="切换主题">☀️</button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Area -->
+    <main class="main-grid">
+      <!-- Result & Platform Visualization (top on mobile, right on desktop) -->
+      <section class="card" style="order: 1;">
+        <div class="card-title">
+          <h2>站位结果 (B / C / D)</h2>
+          <span class="status-tag" id="statusTag">请按 A→B→C→D 依次输入</span>
+        </div>
+
+        <div class="answer-hero" id="answerHero">
+          <div class="answer-code-wrap">
+            <span class="answer-label" id="answerSubLabel">依次站在 A、B、C、D 点易克</span>
+            <div class="answer-code" id="answerCode">---</div>
+          </div>
+          <div class="copy-group">
+            <button class="copy-btn" id="copyDigitsBtn" disabled>复制数字</button>
+            <button class="copy-btn" id="copyCalloutBtn" disabled>复制喊话</button>
+          </div>
+        </div>
+
+        <!-- Visual Game Layout -->
+        <div class="stage-map" aria-label="封印之室平台站位图">
+          <div class="plat plat-c" id="platC">
+            <span class="plat-name">C · 中上</span>
+            <span class="plat-count" id="countC">-</span>
+            <div class="plat-dots" id="dotsC"></div>
+          </div>
+
+          <div class="plat plat-b" id="platB">
+            <span class="plat-name">B · 左侧</span>
+            <span class="plat-count" id="countB">-</span>
+            <div class="plat-dots" id="dotsB"></div>
+          </div>
+
+          <div class="plat plat-center">
+            <div class="portal-ring">石门</div>
+          </div>
+
+          <div class="plat plat-d" id="platD">
+            <span class="plat-name">D · 右侧</span>
+            <span class="plat-count" id="countD">-</span>
+            <div class="plat-dots" id="dotsD"></div>
+          </div>
+
+          <div class="plat plat-a" id="platA">
+            <span class="plat-name">A · 底部平台</span>
+            <span class="plat-a-text" id="platAText">未分配的队友站这里（不占 4 人名额）</span>
+          </div>
+        </div>
+
+        <div class="candidates-bar" id="candidatesBar">
+          <span>剩余可能：15 种</span>
+        </div>
+      </section>
+
+      <!-- Input & Keypad (bottom on mobile for thumb reach, left on desktop) -->
+      <section class="card" style="order: 2;">
+        <div class="card-title">
+          <h2>测试结果输入</h2>
+          <span class="status-tag" id="stepCounter">第 1 / 4 步</span>
+        </div>
+
+        <div class="slots" id="slots">
+          <div class="slot active" data-idx="0">
+            <span class="slot-step">1. 站 A</span>
+            <span class="slot-val" id="slot0">-</span>
+            <span class="slot-sub">底部(空)</span>
+          </div>
+          <div class="slot" data-idx="1">
+            <span class="slot-step">2. 站 B</span>
+            <span class="slot-val" id="slot1">-</span>
+            <span class="slot-sub">左侧台</span>
+          </div>
+          <div class="slot" data-idx="2">
+            <span class="slot-step">3. 站 C</span>
+            <span class="slot-val" id="slot2">-</span>
+            <span class="slot-sub">中上台</span>
+          </div>
+          <div class="slot" data-idx="3">
+            <span class="slot-step">4. 站 D</span>
+            <span class="slot-val" id="slot3">-</span>
+            <span class="slot-sub">右侧台</span>
+          </div>
+        </div>
+
+        <div class="keypad-main">
+          <button class="num-btn" data-val="0" id="btn0">
+            <span class="key-hint">0</span>
+            0
+            <span class="valid-dot"></span>
+          </button>
+          <button class="num-btn" data-val="1" id="btn1">
+            <span class="key-hint">1</span>
+            1
+            <span class="valid-dot"></span>
+          </button>
+          <button class="num-btn" data-val="2" id="btn2">
+            <span class="key-hint">2</span>
+            2
+            <span class="valid-dot"></span>
+          </button>
+        </div>
+
+        <div class="keypad-actions">
+          <button class="act-btn" id="backBtn">← 退格</button>
+          <button class="act-btn reset" id="resetBtn">↺ 清空重测</button>
+        </div>
+
+        <div class="kbd-tip">
+          电脑快捷键：<kbd>0</kbd> <kbd>1</kbd> <kbd>2</kbd> 输入 · <kbd>Backspace</kbd> 退格 · <kbd>Esc</kbd>/<kbd>R</kbd>/<kbd>Space</kbd> 清空 · <kbd>C</kbd> 复制
+        </div>
+      </section>
+    </main>
+
+    <!-- Collapsible Extras -->
+    <div class="extras">
+      <details class="panel" id="cdPanel">
+        <summary>🎵 休息室（CD 房）每日唱片对照表</summary>
+        <div class="panel-body">
+          <div class="cd-grid" id="cdGrid"></div>
+          <p style="margin: 10px 0 0; font-size: 12px; color: var(--text-dim);">
+            默认按本机系统星期自动高亮；如遇服务器跨日时差，可点击对应星期手动切换顶部提示。
+          </p>
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary>🗺️ 原版地图 A / B / C / D 平台位置示意图</summary>
+        <div class="panel-body">
+          <img class="ref-img" src="./assets/platform-map.png" alt="女神之塔封印之室 ABCD 平台位置示意图" loading="lazy" />
+        </div>
+      </details>
+
+      <details class="panel">
+        <summary>📋 15 组完整密码速查表 & 实战避坑要点</summary>
+        <div class="panel-body">
+          <div class="table-grid" id="fullTable"></div>
+          <ul class="tips-list" style="margin-top: 14px;">
+            <li><strong>单人 4 步探测：</strong>由队长独自依次站 <strong>A → B → C → D</strong> 点易克，记下 4 个数字；前 2~3 步若已唯一锁定答案，本工具会提前黄色高亮。</li>
+            <li><strong>避免误踩：</strong>探测期间其余队友切勿站上 B/C/D 三个平台（可站 A 底部或先刷其他房），否则测试数字会失真。</li>
+            <li><strong>总人数说明：</strong>答案的 3 位数字总和固定为 <strong>4 人</strong>；5~6 人团多余的队友站 <strong>A（底部）</strong>；若刚好 4 人在房内，队长本人也计入站台人数。</li>
+            <li><strong>经验团提醒：</strong>第一关采云朵传进塔内时<strong>不要挂在绳子上</strong>，避免卡传送。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    // Complete 15-entry lookup table verified against 女神经验团400关卡工具.xlsx
+    const TABLE = [
+      { code: "0011", ans: "211" },
+      { code: "0101", ans: "121" },
+      { code: "0110", ans: "112" },
+      { code: "1011", ans: "022" },
+      { code: "1012", ans: "031" },
+      { code: "1021", ans: "013" },
+      { code: "1101", ans: "202" },
+      { code: "1102", ans: "301" },
+      { code: "1110", ans: "220" },
+      { code: "1120", ans: "310" },
+      { code: "1201", ans: "103" },
+      { code: "1210", ans: "130" },
+      { code: "2112", ans: "004" },
+      { code: "2121", ans: "040" },
+      { code: "2211", ans: "400" },
+    ];
+
+    // Sunday = 0 ... Saturday = 6
+    const CD_DATA = [
+      { day: 0, label: "星期日", name: "傑出的唱片", colorName: "红色", hex: "#ef4444" },
+      { day: 1, label: "星期一", name: "可愛的唱片", colorName: "橙色", hex: "#f97316" },
+      { day: 2, label: "星期二", name: "可怕的唱片", colorName: "黄色", hex: "#eab308" },
+      { day: 3, label: "星期三", name: "有趣的唱片", colorName: "紫色", hex: "#a855f7" },
+      { day: 4, label: "星期四", name: "憂鬱的唱片", colorName: "深蓝", hex: "#2563eb" },
+      { day: 5, label: "星期五", name: "冷淡的唱片", colorName: "浅蓝", hex: "#38bdf8" },
+      { day: 6, label: "星期六", name: "乾淨的唱片", colorName: "绿色", hex: "#22c55e" },
+    ];
+
+    let digits = [];
+    let currentAns = null;
+    let selectedDay = new Date().getDay();
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function copyText(text) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(`已复制：${text}`),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`已复制：${text}`);
+      } catch {
+        showToast("复制失败，请手动选中");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderDots(containerId, count) {
+      const el = $(containerId);
+      el.innerHTML = "";
+      if (count === null || count === undefined) return;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "player-dot";
+        el.appendChild(dot);
+      }
+    }
+
+    function updateUI() {
+      const prefix = digits.join("");
+      const matches = TABLE.filter((row) => row.code.startsWith(prefix));
+      const isComplete = digits.length === 4;
+      const isExact = isComplete && matches.length === 1;
+      const isEarly = !isComplete && digits.length > 0 && matches.length === 1;
+      const isInvalid = digits.length > 0 && matches.length === 0;
+
+      // Update slots
+      const stepNames = ["站 A", "站 B", "站 C", "站 D"];
+      for (let i = 0; i < 4; i++) {
+        const slotEl = document.querySelector(`.slot[data-idx="${i}"]`);
+        const valEl = $(`slot${i}`);
+        valEl.textContent = digits[i] !== undefined ? digits[i] : "-";
+        slotEl.classList.toggle("filled", digits[i] !== undefined);
+        slotEl.classList.toggle("active", i === digits.length);
+      }
+
+      // Highlight current platform being probed
+      const platIds = ["platA", "platB", "platC", "platD"];
+      platIds.forEach((pid, idx) => {
+        $(pid).classList.toggle("active-step", idx === digits.length && !isInvalid);
+      });
+
+      // Step counter
+      if (isInvalid) {
+        $("stepCounter").textContent = "输入有误";
+        $("stepCounter").className = "status-tag error";
+      } else if (isExact) {
+        $("stepCounter").textContent = "已完成 4 / 4";
+        $("stepCounter").className = "status-tag ready";
+      } else if (isEarly) {
+        $("stepCounter").textContent = `第 ${digits.length + 1} / 4 步（已锁定）`;
+        $("stepCounter").className = "status-tag early";
+      } else {
+        $("stepCounter").textContent = `第 ${digits.length + 1} / 4 步`;
+        $("stepCounter").className = "status-tag";
+      }
+
+      // Answer Hero & Platform Counts
+      const hero = $("answerHero");
+      const statusTag = $("statusTag");
+      const codeEl = $("answerCode");
+      const subEl = $("answerSubLabel");
+
+      hero.className = "answer-hero";
+      ["platB", "platC", "platD"].forEach((id) => {
+        $(id).classList.remove("has-players", "early-players");
+      });
+
+      if (isExact || isEarly) {
+        currentAns = matches[0].ans;
+        const [b, c, d] = currentAns.split("").map(Number);
+        codeEl.textContent = currentAns;
+        $("countB").textContent = b;
+        $("countC").textContent = c;
+        $("countD").textContent = d;
+        renderDots("dotsB", b);
+        renderDots("dotsC", c);
+        renderDots("dotsD", d);
+
+        const cls = isExact ? "has-players" : "early-players";
+        if (b > 0) $("platB").classList.add(cls);
+        if (c > 0) $("platC").classList.add(cls);
+        if (d > 0) $("platD").classList.add(cls);
+
+        if (isExact) {
+          hero.classList.add("solved");
+          statusTag.textContent = "已确认唯一答案";
+          statusTag.className = "status-tag ready";
+          subEl.textContent = `左(B) ${b} 人 · 中(C) ${c} 人 · 右(D) ${d} 人`;
+        } else {
+          hero.classList.add("early");
+          statusTag.textContent = "已提前锁定（可继续测完复核）";
+          statusTag.className = "status-tag early";
+          subEl.textContent = `预测：左(B) ${b} · 中(C) ${c} · 右(D) ${d}（完整码 ${matches[0].code}）`;
+        }
+        $("copyDigitsBtn").disabled = false;
+        $("copyCalloutBtn").disabled = false;
+      } else if (isInvalid) {
+        currentAns = null;
+        hero.classList.add("invalid");
+        statusTag.textContent = "无匹配组合";
+        statusTag.className = "status-tag error";
+        codeEl.textContent = "无匹配结果";
+        subEl.textContent = "请检查顺序是否按 A→B→C→D，或有队友误踩平台";
+        ["countB", "countC", "countD"].forEach((id) => ($(id).textContent = "-"));
+        ["dotsB", "dotsC", "dotsD"].forEach((id) => renderDots(id, 0));
+        $("copyDigitsBtn").disabled = true;
+        $("copyCalloutBtn").disabled = true;
+      } else {
+        currentAns = null;
+        statusTag.textContent = digits.length === 0 ? "请按 A→B→C→D 依次输入" : `已输入 ${digits.length} 位，继续测 ${stepNames[digits.length]}`;
+        statusTag.className = "status-tag";
+        codeEl.textContent = "---";
+        subEl.textContent = digits.length === 0 ? "依次站在 A、B、C、D 点易克" : `下一步：站在 ${stepNames[digits.length]} 点易克`;
+        ["countB", "countC", "countD"].forEach((id) => ($(id).textContent = "-"));
+        ["dotsB", "dotsC", "dotsD"].forEach((id) => renderDots(id, 0));
+        $("copyDigitsBtn").disabled = true;
+        $("copyCalloutBtn").disabled = true;
+      }
+
+      // Update keypad valid-next indicators
+      const validNext = new Set();
+      if (digits.length < 4 && !isInvalid) {
+        matches.forEach((m) => validNext.add(m.code[digits.length]));
+      }
+      ["0", "1", "2"].forEach((v) => {
+        const btn = $(`btn${v}`);
+        const possible = digits.length < 4 && validNext.has(v);
+        btn.classList.toggle("valid-next", possible && digits.length > 0 && validNext.size < 3);
+        btn.classList.toggle("impossible", digits.length < 4 && !isInvalid && digits.length > 0 && !possible);
+      });
+
+      // Candidates bar
+      const bar = $("candidatesBar");
+      if (isInvalid) {
+        bar.innerHTML = `<span style="color:var(--red)">当前输入 <strong>${prefix}</strong> 不在 15 种合法组合内，请点「退格」或「清空」。</span>`;
+      } else if (matches.length === 1) {
+        bar.innerHTML = `<span>匹配密码：</span><span class="cand-chip">${matches[0].code} → ${matches[0].ans}</span>`;
+      } else if (matches.length <= 6) {
+        bar.innerHTML =
+          `<span>剩余 ${matches.length} 种可能：</span>` +
+          matches.map((m) => `<span class="cand-chip">${m.ans}</span>`).join("");
+      } else {
+        bar.innerHTML = `<span>剩余可能：${matches.length} 种</span>`;
+      }
+    }
+
+    function pushDigit(val) {
+      if (digits.length >= 4) {
+        // Auto-start a fresh run if user keeps typing after 4 digits
+        digits = [String(val)];
+      } else {
+        digits.push(String(val));
+      }
+      updateUI();
+    }
+
+    function popDigit() {
+      if (digits.length > 0) {
+        digits.pop();
+        updateUI();
+      }
+    }
+
+    function resetAll() {
+      digits = [];
+      updateUI();
+    }
+
+    // Bind keypad buttons
+    document.querySelectorAll(".num-btn").forEach((btn) => {
+      btn.addEventListener("click", () => pushDigit(btn.dataset.val));
+    });
+    $("backBtn").addEventListener("click", popDigit);
+    $("resetBtn").addEventListener("click", resetAll);
+
+    // Click slot to trim back to that step
+    document.querySelectorAll(".slot").forEach((slot) => {
+      slot.addEventListener("click", () => {
+        const idx = Number(slot.dataset.idx);
+        if (idx < digits.length) {
+          digits = digits.slice(0, idx);
+          updateUI();
+        }
+      });
+    });
+
+    // Copy buttons
+    $("copyDigitsBtn").addEventListener("click", () => {
+      if (currentAns) copyText(currentAns);
+    });
+    $("copyCalloutBtn").addEventListener("click", () => {
+      if (!currentAns) return;
+      const [b, c, d] = currentAns.split("");
+      copyText(`左${b} 中${c} 右${d} (${currentAns})`);
+    });
+
+    // Keyboard shortcuts for PC
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "0" || e.key === "1" || e.key === "2") {
+        e.preventDefault();
+        pushDigit(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        popDigit();
+      } else if (e.key === "Escape" || e.key === " " || e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        resetAll();
+      } else if ((e.key === "c" || e.key === "C") && currentAns) {
+        e.preventDefault();
+        const [b, c, d] = currentAns.split("");
+        copyText(`左${b} 中${c} 右${d} (${currentAns})`);
+      }
+    });
+
+    // Render CD Table & Today's CD Pill
+    function renderCD() {
+      const todayItem = CD_DATA.find((x) => x.day === selectedDay) || CD_DATA[0];
+      $("todayCdDisc").style.setProperty("--disc-color", todayItem.hex);
+      $("todayCdLabel").textContent = `${todayItem.label} · ${todayItem.colorName}${todayItem.name.replace("的唱片", "")}`;
+
+      const grid = $("cdGrid");
+      grid.innerHTML = "";
+      CD_DATA.forEach((item) => {
+        const card = document.createElement("button");
+        card.className = "cd-item" + (item.day === selectedDay ? " today" : "");
+        card.type = "button";
+        card.innerHTML = `
+          <span class="cd-day">${item.label}${item.day === new Date().getDay() ? " (今天)" : ""}</span>
+          <span class="cd-disc" style="--disc-color:${item.hex}"></span>
+          <span class="cd-name">${item.name}</span>
+          <span class="cd-color-tag">${item.colorName}</span>
+        `;
+        card.addEventListener("click", () => {
+          selectedDay = item.day;
+          renderCD();
+          showToast(`已切换为 ${item.label}：${item.name}（${item.colorName}）`);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    $("todayCdBtn").addEventListener("click", () => {
+      const panel = $("cdPanel");
+      panel.open = !panel.open;
+      if (panel.open) {
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    // Render full 15-entry reference table
+    function renderFullTable() {
+      const wrap = $("fullTable");
+      wrap.innerHTML = "";
+      TABLE.forEach((row) => {
+        const btn = document.createElement("button");
+        btn.className = "table-row-btn";
+        btn.type = "button";
+        btn.innerHTML = `<span class="t-in">${row.code}</span><span>→</span><span class="t-out">${row.ans}</span>`;
+        btn.addEventListener("click", () => {
+          digits = row.code.split("");
+          updateUI();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    // Theme toggle with localStorage persistence
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      $("themeToggle").textContent = theme === "dark" ? "☀️" : "🌙";
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#0b1120" : "#f1f5f9");
+      try { localStorage.setItem("lcopen-400-theme", theme); } catch {}
+    }
+
+    $("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // Init
+    try {
+      const saved = localStorage.getItem("lcopen-400-theme");
+      if (saved === "light" || saved === "dark") applyTheme(saved);
+    } catch {}
+    renderCD();
+    renderFullTable();
+    updateUI();
+  </script>
+</body>
+</html>
